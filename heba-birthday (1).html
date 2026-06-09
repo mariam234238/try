@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Heba 🎂</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #FFF8F0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 4px 32px rgba(230,160,80,0.13);
+    text-align: center;
+  }
+
+  /* ---- SCREEN 1: START ---- */
+  #screen-start .icon { font-size: 72px; margin-bottom: 1rem; animation: float 2s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  #screen-start h1 { font-size: 26px; font-weight: 800; color: #2D1A00; margin-bottom: 0.5rem; }
+  #screen-start p { font-size: 16px; color: #7A5C3A; line-height: 1.8; margin-bottom: 1.8rem; }
+
+  /* ---- SCREEN 2: QUIZ ---- */
+  #screen-quiz { display: none; }
+  .quiz-header { margin-bottom: 1.5rem; }
+  .quiz-header .step { font-size: 13px; color: #BFA07A; margin-bottom: 0.3rem; }
+  .quiz-header .question { font-size: 28px; font-weight: 800; color: #2D1A00; }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1.5rem 0; }
+  .opt-btn {
+    background: #FFF3E0;
+    border: 2px solid #FFD08A;
+    border-radius: 14px;
+    padding: 16px 8px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #7A4500;
+    cursor: pointer;
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.18s;
+  }
+  .opt-btn:hover { background: #FFE5B4; border-color: #F0A830; transform: scale(1.04); }
+  .opt-btn.correct { background: #D4F5E2; border-color: #2ECC71; color: #1A7A45; }
+  .opt-btn.wrong { background: #FFE0E0; border-color: #E74C3C; color: #8B0000; }
+
+  .feedback { font-size: 16px; font-weight: 600; min-height: 28px; margin-bottom: 0.5rem; }
+  .feedback.ok { color: #27AE60; }
+  .feedback.no { color: #E74C3C; }
+
+  .progress-bar-wrap { background: #FFE9C8; border-radius: 100px; height: 8px; margin: 1rem 0 0; }
+  .progress-bar { background: linear-gradient(90deg, #F0A830, #E85D04); height: 8px; border-radius: 100px; transition: width 0.4s ease; }
+
+  /* ---- SCREEN 3: MESSAGE ---- */
+  #screen-msg { display: none; }
+  .confetti-row { font-size: 34px; letter-spacing: 5px; margin-bottom: 1rem; animation: pop 0.5s ease; }
+  @keyframes pop { 0%{transform:scale(0.3);opacity:0} 80%{transform:scale(1.08)} 100%{transform:scale(1);opacity:1} }
+
+  .msg-box {
+    background: linear-gradient(135deg, #FFF8F0 0%, #FFF0DC 100%);
+    border: 1.5px solid #FFD08A;
+    border-radius: 18px;
+    padding: 1.6rem 1.4rem;
+    text-align: right;
+    margin: 1rem 0 1.5rem;
+  }
+  .msg-box .name { font-size: 22px; font-weight: 800; color: #C85C00; margin-bottom: 0.8rem; }
+  .msg-box .body { font-size: 16px; color: #3D2200; line-height: 2; }
+
+  /* ---- SHARED BUTTON ---- */
+  .btn {
+    display: inline-block;
+    background: #F0A830;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 36px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Tajawal', sans-serif;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s;
+  }
+  .btn:hover { background: #E08520; transform: scale(1.03); }
+  .btn:active { transform: scale(0.97); }
+
+  .score-badge {
+    display: inline-block;
+    background: #D4F5E2;
+    color: #1A7A45;
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- SCREEN 1 -->
+  <div id="screen-start">
+    <div class="icon">🎂</div>
+    <h1 dir="rtl">عيد ميلاد عمتي هبة الغالية 🌸</h1>
+    <p dir="rtl">عندك مهمة صغيرة قبل ما تشوفي المعايدة...<br>جاوبي على الأسئلة وبعدين المفاجأة تنتظرك! 🎁</p>
+    <button class="btn" onclick="startQuiz()">Start the Challenge ✨</button>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div id="screen-quiz">
+    <div class="quiz-header">
+      <div class="step" id="step-label">سؤال 1 من 5</div>
+      <div class="question" id="question-text"></div>
+    </div>
+    <div class="options" id="options-grid"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div id="screen-msg">
+    <div class="confetti-row">🎉🎊🌺🎈🎁</div>
+    <div class="score-badge" id="score-badge">أجبتِ على كل الأسئلة! 🌟</div>
+    <div class="msg-box">
+      <div class="name">عمتي هبة الحلوة 💛</div>
+      <div class="body">
+        كل سنة وانتِ بخير وعافية وسعادة 🌸<br>
+        يوم ميلادك يذكرني كم أنا محظوظة إنك عمتي،<br>
+        إنتِ مش بس عمة، إنتِ قلب دافي وروح طيبة ما تتعوض 🤍<br><br>
+        ربي يحفظك ويطول بعمرك ويبارك في صحتك وأيامك،<br>
+        وكل سنة تكوني أحلى وأسعد 🎂✨<br><br>
+        <strong>بحبك كتير يا أغلى عمة! 💕</strong><br>
+        <span style="font-size:14px; color:#BFA07A;">— مريم 🌸</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  { q: "What is 5 + 5?", answer: 10, options: [8, 10, 12, 7] },
+  { q: "What is 2 × 2?", answer: 4, options: [3, 6, 4, 5] },
+  { q: "What is 20 ÷ 4?", answer: 5, options: [4, 5, 6, 8] },
+  { q: "What is 7 + 6?", answer: 13, options: [11, 12, 13, 14] },
+  { q: "What is 9 × 3?", answer: 27, options: [21, 24, 27, 30] },
+];
+
+let current = 0;
+let correct = 0;
+let answered = false;
+
+function startQuiz() {
+  document.getElementById('screen-start').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'block';
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const q = questions[current];
+  document.getElementById('step-label').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.onclick = () => choose(btn, opt, q.answer);
+    grid.appendChild(btn);
+  });
+
+  const pct = (current / questions.length) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+function choose(btn, chosen, answer) {
+  if (answered) return;
+  answered = true;
+  const fb = document.getElementById('feedback');
+  if (chosen === answer) {
+    btn.classList.add('correct');
+    fb.textContent = '✅ Correct! Well done!';
+    fb.className = 'feedback ok';
+    correct++;
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = `❌ The correct answer is ${answer}`;
+    fb.className = 'feedback no';
+    document.querySelectorAll('.opt-btn').forEach(b => {
+      if (parseInt(b.textContent) === answer) b.classList.add('correct');
+    });
+  }
+  setTimeout(() => {
+    current++;
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      showMessage();
+    }
+  }, 1100);
+}
+
+function showMessage() {
+  document.getElementById('screen-quiz').style.display = 'none';
+  const msg = document.getElementById('screen-msg');
+  msg.style.display = 'block';
+  const badge = document.getElementById('score-badge');
+  if (correct === questions.length) {
+    badge.textContent = '🌟 Perfect score! You got them all right!';
+  } else {
+    badge.textContent = `You got ${correct} out of ${questions.length} correct 💪`;
+  }
+}
+</script>
+
+</body>
+</html>
